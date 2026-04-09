@@ -1,0 +1,664 @@
+/*
+ * editor-style.css
+ * Bazubu newsletter-style recreation for Pencii (best-effort first draft)
+ * Based on the uploaded newsletter HTML and the Pencii help screenshot.
+ *
+ * Goal:
+ * - Match the original newsletter's width, typography, heading band, tables,
+ *   box components, and CTA rhythm as closely as possible.
+ *
+ * Notes:
+ * - The original mail is table-based and image-assisted, so exact 100% parity
+ *   still depends on Pencii's actual DOM and available block classes.
+ * - This stylesheet is intentionally written with broad fallback selectors so it
+ *   has a better chance of applying inside Pencii/editor/front-end wrappers.
+ */
+
+:root {
+  --mail-bg: #f9f7fa;
+  --mail-surface: #ffffff;
+  --mail-text: #333333;
+  --mail-muted: #888888;
+  --mail-border: #eeeeee;
+  --mail-soft: #f5f5f5;
+  --mail-heading-bg: #313131;
+  --mail-brand: #205a97;
+  --mail-brand-dark: #134a9a;
+  --mail-accent: #e80300;
+  --mail-link: #1155cc;
+
+  --mail-outer-width: 634px;
+  --mail-inner-pad: 24px;
+  --mail-content-width: 586px; /* 634 - 24 - 24 */
+  --mail-text-size: 15px;
+  --mail-line-height: 1.8;
+  --mail-h2-size: 20px;
+  --mail-h2-line-height: 1.5;
+  --mail-small-size: 12px;
+  --mail-box-pad: 20px;
+  --mail-btn-width: 300px;
+  --mail-heading-under-image: url("https://lucy.ne.jp/bazubu/mm/images/h2bg_under.png");
+
+  --mail-font-family:
+    Helvetica,
+    Arial,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Yu Gothic",
+    "YuGothic",
+    "Meiryo",
+    sans-serif;
+}
+
+html,
+body {
+  font-family: var(--mail-font-family);
+  color: var(--mail-text);
+  background: var(--mail-bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * Main wrappers
+ * These selectors are intentionally redundant so the style survives across
+ * slightly different editor/front wrappers.
+ */
+.editor-styles-wrapper,
+.block-editor-writing-flow,
+.block-editor-block-list__layout,
+.is-root-container,
+.entry-content,
+.post-content,
+.article-body,
+.single article,
+main article,
+body {
+  font-family: var(--mail-font-family);
+  color: var(--mail-text);
+}
+
+.editor-styles-wrapper,
+.entry-content,
+.post-content,
+.article-body,
+.single article,
+main article {
+  background: var(--mail-bg);
+}
+
+/* Central white stage matching the email body */
+.editor-styles-wrapper > *,
+.entry-content > *,
+.post-content > *,
+.article-body > *,
+.single article > *,
+main article > * {
+  box-sizing: border-box;
+}
+
+/* Base text blocks follow the mail text width (586px) */
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+.wp-block-table,
+.wp-block-list,
+.wp-block-code,
+.wp-block-preformatted,
+.wp-block-quote,
+.wp-block-buttons,
+.wp-block-columns,
+.wp-block-media-text,
+.mail-box,
+.mail-outline-box,
+.mail-soft-box,
+.mail-section,
+.mail-table-wrap,
+.mail-note,
+.mail-cta,
+.mail-intro,
+.mail-profile,
+.mail-footer-text {
+  max-width: var(--mail-content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Full-width visual assets in the source mail sit on 634px */
+figure,
+.wp-block-image,
+.wp-block-cover,
+.wp-block-gallery,
+img.alignnone,
+img.aligncenter,
+.mail-full,
+.mail-hero,
+.mail-wide,
+h2,
+.mail-h2,
+.mail-title-band,
+.mail-table-full {
+  max-width: var(--mail-outer-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Overall canvas feel */
+.editor-styles-wrapper,
+.entry-content,
+.post-content,
+.article-body,
+.single article,
+main article {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Optional wrapper class when you can add one to the article root */
+.mail-root,
+.newsletter-mail,
+.mail-page {
+  width: min(100%, var(--mail-outer-width));
+  margin: 0 auto;
+  background: var(--mail-surface);
+  border-top: 2px solid var(--mail-brand-dark);
+}
+
+/* Default text */
+p,
+li,
+dd,
+dt,
+td,
+th,
+div {
+  font-size: var(--mail-text-size);
+  line-height: var(--mail-line-height);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.2em;
+}
+
+ul,
+ol {
+  padding-left: 1.4em;
+  margin-top: 0;
+  margin-bottom: 1.2em;
+}
+
+li {
+  margin-bottom: 0.35em;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+a {
+  color: var(--mail-link);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+/* Lead section helpers */
+.mail-intro,
+.mail-profile {
+  width: min(100%, var(--mail-outer-width));
+  background: var(--mail-surface);
+  padding-left: var(--mail-inner-pad);
+  padding-right: var(--mail-inner-pad);
+}
+
+.mail-profile-grid,
+.mail-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px;
+  gap: 0;
+  align-items: start;
+}
+
+.mail-profile-photo,
+.mail-lead-photo {
+  text-align: center;
+}
+
+.mail-profile-photo img,
+.mail-lead-photo img {
+  width: 120px;
+  height: auto;
+  padding-left: 20px;
+  padding-top: 20px;
+}
+
+/* Headings */
+h1,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--mail-text);
+  font-family: var(--mail-font-family);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.5;
+  margin: 0 auto 24px;
+  max-width: var(--mail-content-width);
+}
+
+h2,
+.mail-h2,
+.mail-title-band {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: min(100%, var(--mail-outer-width));
+  margin: 0 auto 63px;
+  padding: 28px 8px 12px;
+  text-align: center;
+  color: #ffffff;
+  background: var(--mail-heading-bg);
+  font-size: var(--mail-h2-size);
+  line-height: var(--mail-h2-line-height);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+h2::after,
+.mail-h2::after,
+.mail-title-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -57px;
+  height: 57px;
+  background-image: var(--mail-heading-under-image);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 57px;
+  pointer-events: none;
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 auto 16px;
+  max-width: var(--mail-content-width);
+}
+
+h4 {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0 auto 14px;
+  max-width: var(--mail-content-width);
+}
+
+/* Small centered captions from the mail */
+small,
+.mail-small,
+.mail-caption,
+figcaption {
+  display: block;
+  font-size: var(--mail-small-size);
+  line-height: var(--mail-line-height);
+  text-align: center;
+  color: var(--mail-text);
+  max-width: var(--mail-content-width);
+  margin: 0 auto 1.2em;
+}
+
+.mail-muted,
+.mail-footer-copy {
+  color: var(--mail-muted);
+}
+
+.mail-accent,
+.text-red,
+.is-style-mail-accent,
+span[style*="#e80300"],
+b[style*="#e80300"] {
+  color: var(--mail-accent) !important;
+}
+
+/* Visual boxes */
+.mail-box,
+.mail-soft-box,
+.is-style-mail-box,
+.is-style-mail-soft-box {
+  box-sizing: border-box;
+  background: var(--mail-soft);
+  border: 1px solid var(--mail-border);
+  padding: var(--mail-box-pad);
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.mail-outline-box,
+.is-style-mail-outline-box {
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid var(--mail-border);
+  padding: var(--mail-box-pad);
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.mail-box > :last-child,
+.mail-soft-box > :last-child,
+.mail-outline-box > :last-child {
+  margin-bottom: 0;
+}
+
+/* Center emphasis box seen twice in the mail */
+.mail-spotlight,
+.is-style-mail-spotlight {
+  box-sizing: border-box;
+  max-width: var(--mail-content-width);
+  margin: 0 auto 24px;
+  background: var(--mail-soft);
+  border: 1px solid var(--mail-border);
+  padding: 20px 15px;
+  text-align: center;
+}
+
+.mail-spotlight p,
+.mail-spotlight li {
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+
+figure,
+.wp-block-image,
+.mail-full,
+.mail-hero,
+.mail-wide {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+figure img,
+.wp-block-image img,
+.mail-full img,
+.mail-hero img,
+.mail-wide img {
+  display: block;
+  width: 100%;
+  max-width: var(--mail-outer-width);
+  margin: 0 auto;
+}
+
+/* Optional helper for the decorative H2 under-image if you prefer HTML image instead of pseudo-element */
+.mail-h2-under {
+  width: min(100%, var(--mail-outer-width));
+  max-width: var(--mail-outer-width);
+  display: block;
+  margin: -30px auto 24px;
+}
+
+/* Tables */
+table,
+.wp-block-table table,
+.mail-table,
+.mail-table-full {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-top: 0;
+  margin-bottom: 40px;
+  background: #ffffff;
+}
+
+.wp-block-table,
+.mail-table-wrap {
+  margin-bottom: 40px;
+}
+
+table th,
+.wp-block-table th,
+.mail-table th {
+  background: var(--mail-brand);
+  color: #ffffff;
+  border: 1px solid var(--mail-border);
+  padding: 5px;
+  font-size: var(--mail-text-size);
+  line-height: 1.5;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+table td,
+.wp-block-table td,
+.mail-table td {
+  border: 1px solid var(--mail-border);
+  padding: 5px;
+  font-size: var(--mail-text-size);
+  line-height: 1.8;
+  vertical-align: top;
+  background: #ffffff;
+}
+
+.mail-table th:first-child,
+.wp-block-table th:first-child {
+  width: 25%;
+}
+
+/* CTA */
+.mail-cta,
+.is-style-mail-cta {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 40px;
+}
+
+.mail-cta a,
+a.mail-btn,
+.wp-block-button.mail-btn > .wp-block-button__link,
+.wp-block-button.is-style-mail-btn > .wp-block-button__link {
+  box-sizing: border-box;
+  display: inline-block;
+  width: min(100%, var(--mail-btn-width));
+  min-height: 1px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, #2b8de1 0%, #1d73bc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  color: #ffffff !important;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.mail-cta a:hover,
+.mail-cta a:focus,
+a.mail-btn:hover,
+a.mail-btn:focus,
+.wp-block-button.mail-btn > .wp-block-button__link:hover,
+.wp-block-button.mail-btn > .wp-block-button__link:focus,
+.wp-block-button.is-style-mail-btn > .wp-block-button__link:hover,
+.wp-block-button.is-style-mail-btn > .wp-block-button__link:focus {
+  filter: brightness(0.98);
+  text-decoration: none !important;
+}
+
+/* If the original button image is used, keep the exact mail width */
+.mail-cta img,
+a.mail-btn img,
+img.mail-btn-image,
+img[alt*="申し込み"],
+img[alt*="申込み"] {
+  width: min(100%, var(--mail-btn-width));
+  max-width: var(--mail-btn-width);
+  height: auto;
+  display: inline-block;
+}
+
+/* Divider / section spacing */
+.mail-section,
+.mail-block,
+.mail-panel {
+  box-sizing: border-box;
+  background: #ffffff;
+  padding-left: var(--mail-inner-pad);
+  padding-right: var(--mail-inner-pad);
+}
+
+.mail-section > :last-child,
+.mail-block > :last-child,
+.mail-panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* Footer block */
+.mail-sns,
+.mail-footer {
+  width: min(100%, var(--mail-outer-width));
+  margin: 0 auto;
+}
+
+.mail-sns {
+  background: var(--mail-brand-dark);
+  padding: 32px 24px 24px;
+  text-align: center;
+}
+
+.mail-sns p,
+.mail-footer p {
+  color: #ffffff;
+}
+
+.mail-sns a {
+  display: inline-block;
+  margin: 0 12px;
+}
+
+.mail-sns img {
+  width: 54px;
+  height: 54px;
+}
+
+.mail-footer {
+  background: #ffffff;
+  padding: 9px 24px;
+  text-align: center;
+}
+
+.mail-footer-copy {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mail-muted);
+  margin: 0;
+}
+
+/* Utilities */
+.text-center { text-align: center !important; }
+.text-left { text-align: left !important; }
+.text-right { text-align: right !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-16 { margin-bottom: 16px !important; }
+.mb-24 { margin-bottom: 24px !important; }
+.mb-40 { margin-bottom: 40px !important; }
+.mt-0 { margin-top: 0 !important; }
+.w-634 { max-width: var(--mail-outer-width) !important; }
+.w-586 { max-width: var(--mail-content-width) !important; }
+
+/* Mobile behavior follows the original mail's breakpoint */
+@media screen and (max-width: 600px) {
+  :root {
+    --mail-text-size: 16px;
+    --mail-line-height: 1.6;
+    --mail-h2-size: 20px;
+    --mail-small-size: 12px;
+  }
+
+  .mail-profile-grid,
+  .mail-lead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mail-profile-photo img,
+  .mail-lead-photo img {
+    padding-left: 0;
+    padding-top: 0;
+    margin-top: 4px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+
+  h2,
+  .mail-h2,
+  .mail-title-band {
+    margin-bottom: 56px;
+    padding-top: 24px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  h2::after,
+  .mail-h2::after,
+  .mail-title-band::after {
+    background-size: 100% 48px;
+    height: 48px;
+    bottom: -48px;
+  }
+
+  .mail-intro,
+  .mail-profile,
+  .mail-section,
+  .mail-block,
+  .mail-panel {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .mail-cta a,
+  a.mail-btn,
+  .wp-block-button.mail-btn > .wp-block-button__link,
+  .wp-block-button.is-style-mail-btn > .wp-block-button__link {
+    width: 100%;
+  }
+
+  .mail-cta img,
+  a.mail-btn img,
+  img.mail-btn-image,
+  img[alt*="申し込み"],
+  img[alt*="申込み"] {
+    width: 100%;
+    max-width: var(--mail-btn-width);
+  }
+}
